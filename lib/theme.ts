@@ -10,7 +10,7 @@
 //  dark values in styles/base.css, light values in styles/themes.css.
 // ─────────────────────────────────────────────────────────────
 export const THEME_SETTINGS = {
-  defaultTheme: "midnight" as ThemeId, // "midnight" (dark) or "midnight-light"
+  defaultTheme: "midnight-light" as ThemeId, // "midnight-light" or "midnight" (dark)
   showCustomizer: true,
 };
 

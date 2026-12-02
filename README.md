@@ -65,7 +65,7 @@ Buttons and selected states are navy (`#0F1B2E`); electric cyan is for highlight
 
 ```ts
 export const THEME_SETTINGS = {
-  defaultTheme: "midnight",   // or "midnight-light"
+  defaultTheme: "midnight-light",   // or "midnight" (dark)
   showCustomizer: true,       // false hides the floating Theme tab
 };
 ```
