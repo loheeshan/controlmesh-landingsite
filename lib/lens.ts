@@ -16,15 +16,15 @@ export type Lens = {
 
 const CAPTIONS: Record<LensStage, string> = {
   own: "Nimal is logged in to MediBook and sees only his own records.",
-  probe: "On the staging copy, ControlMesh changes one number in the address: A-1187 becomes B-2041.",
+  probe: "On the staging copy, Wyzban changes one number in the address: A-1187 becomes B-2041.",
   traced: "In real life, Nimal could open Kamala's record the same way. The app checks he's logged in, not whose record it is.",
-  blocked: "In real life, Nimal could open Kamala's record. ControlMesh stopped the release before that happened.",
+  blocked: "In real life, Nimal could open Kamala's record. Wyzban stopped the release before that happened.",
   accepted: "This still works until the fix ships. The exception keeps it on record.",
   fixed: "After the fix, the same request is refused.",
 };
 
 const MEANING: Record<LensStage, [Tone, string, string]> = {
-  own: ["", "Without ControlMesh", "This shows up as 1 of 47 alerts, rated MEDIUM. It would probably ship."],
+  own: ["", "Without Wyzban", "This shows up as 1 of 47 alerts, rated MEDIUM. It would probably ship."],
   probe: ["", "Testing, not guessing", "A real request on the staging copy, using test patients, shows whether the flaw works."],
   traced: ["alert", "Proven, and it reaches real people", "Kamala's diagnosis and scans could be opened by any logged-in patient."],
   blocked: ["alert", "Stopped before release", "Found on staging with test users. No real patient's data was touched."],

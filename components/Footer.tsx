@@ -6,9 +6,9 @@ export function Footer() {
       <div className="footer-inner">
         <span className="brand brand-sm">
           <LogoMark size={22} />
-          ControlMesh
+          Wyzban
         </span>
-        <span>© 2026 Team CS-54 · IIT Sri Lanka</span>
+        <span>© 2026 Team CS-53 · IIT Sri Lanka</span>
         <span className="footer-links">
           <a href="/#how">How it works</a>
           <a href="/film">Film</a>

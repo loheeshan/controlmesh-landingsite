@@ -24,7 +24,7 @@ export function FilmTeaser() {
           <span className="film-button glow">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           </span>
-          <span>How ControlMesh works · 30 s</span>
+          <span>How Wyzban works · 30 s</span>
         </span>
       </Link>
     </section>

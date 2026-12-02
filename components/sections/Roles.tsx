@@ -13,12 +13,12 @@ const ROLES = [
     label: "Security lead",
     title: "One queue, ranked by proof.",
     body: "Code, API and AWS findings in a single list. Proven exploits sit at the top, reachable issues next, and the noise stays available but out of your way.",
-    where: "The ControlMesh map and queue",
+    where: "The Wyzban map and queue",
   },
   {
     label: "Cloud engineer",
     title: "Read the role before you grant it.",
-    body: "ControlMesh connects through a least-privilege, read-only IAM role you create yourself. It can look at your account. It can't change anything in it.",
+    body: "Wyzban connects through a least-privilege, read-only IAM role you create yourself. It can look at your account. It can't change anything in it.",
     where: "AWS IAM, then the data center view",
   },
   {
@@ -63,7 +63,7 @@ export function Roles() {
             </div>
             {role === 0 && (
               <div className="pr-comment">
-                <div className="pr-comment-head"><span className="pr-avatar" /><strong>controlmesh</strong><span className="muted">bot · on PR #482</span></div>
+                <div className="pr-comment-head"><span className="pr-avatar" /><strong>wyzban</strong><span className="muted">bot · on PR #482</span></div>
                 <div>
                   Patient A can read Patient B&apos;s records via <code className="mono hot">GET /patients/&#123;id&#125;/records</code>.
                   Add an ownership check at <code className="mono">patients.py:41</code>.

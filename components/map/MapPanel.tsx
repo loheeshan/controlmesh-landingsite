@@ -71,7 +71,7 @@ export function MapPanel({ story }: { story: ReleaseStory }) {
         <p className="panel-note">
           {fixed
             ? "After the fix, the same request is refused."
-            : "He changes one number in the address and gets Kamala's diagnosis and her chest X-ray from City Hospital. ControlMesh proved this on the staging copy before any real patient could try it."}
+            : "He changes one number in the address and gets Kamala's diagnosis and her chest X-ray from City Hospital. Wyzban proved this on the staging copy before any real patient could try it."}
         </p>
         <div className="panel-actions">
           <button className="btn btn-sm" onClick={() => focus("s3a")}>Where her scans live</button>

@@ -16,7 +16,7 @@ export function Compare() {
     <section className="section stacked">
       <div className="intro">
         <div className="kicker">T+06:00 · Why not just a scanner</div>
-        <h2 className="h2">Scanners say what might be wrong. ControlMesh proves what is.</h2>
+        <h2 className="h2">Scanners say what might be wrong. Wyzban proves what is.</h2>
       </div>
       <div className="table-wrap">
         <table className="compare">
@@ -25,7 +25,7 @@ export function Compare() {
               <th scope="col">What you need</th>
               <th scope="col">Code scanner</th>
               <th scope="col">Cloud posture tool</th>
-              <th scope="col" className="us">ControlMesh</th>
+              <th scope="col" className="us">Wyzban</th>
             </tr>
           </thead>
           <tbody>

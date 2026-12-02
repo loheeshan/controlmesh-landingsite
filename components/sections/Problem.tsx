@@ -4,8 +4,8 @@ import { useState } from "react";
 
 const ALERTS: [string, string, string, string][] = [
   ["CRITICAL", "var(--accent-2)", "Possible SQL injection", "db/query.py:88"],
-  ["HIGH", "var(--accent-hi)", "Outdated package with known CVE", "package.json"],
-  ["HIGH", "var(--accent-hi)", "S3 bucket allows public read", "patient-scans"],
+  ["HIGH", "var(--warning-text)", "Outdated package with known CVE", "package.json"],
+  ["HIGH", "var(--warning-text)", "S3 bucket allows public read", "patient-scans"],
   ["MEDIUM", "var(--text-2)", "Route may be missing an ownership check", "patients.py:41"],
   ["MEDIUM", "var(--text-2)", "Possible secret in sample config", ".env.example"],
   ["LOW", "var(--muted)", "Base image has known CVEs", "Dockerfile"],
@@ -17,7 +17,7 @@ const POINTS: [string, string][] = [
   ["Code and cloud live apart.", "The flaw is in GitHub. The data it exposes is in AWS. No single tool shows both."],
 ];
 
-/** The problem, plus a switch that shows the same release as a scanner sees it and as ControlMesh sees it. */
+/** The problem, plus a switch that shows the same release as a scanner sees it and as Wyzban sees it. */
 export function Problem() {
   const [view, setView] = useState<"scanner" | "mesh">("scanner");
 
@@ -52,7 +52,7 @@ export function Problem() {
               Scanner view
             </button>
             <button className={view === "mesh" ? "seg-on" : "glow"} aria-pressed={view === "mesh"} onClick={() => setView("mesh")}>
-              ControlMesh view
+              Wyzban view
             </button>
           </div>
 

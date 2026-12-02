@@ -31,7 +31,7 @@ export const SITES: { id: SiteId; code: string; name: string; sub: string; color
   { id: "office", code: "DEV", name: "MediBook office", sub: "PR #482 open", color: "var(--text-2)" },
   { id: "stg", code: "STG", name: "Staging · test copy", sub: "2 test users", color: "var(--w-dc)" },
   { id: "dc", code: "AWS", name: "Data center", sub: "ap-south-1 · production", color: "var(--w-dc)" },
-  { id: "cm", code: "CM", name: "ControlMesh", sub: "read-only", color: "var(--brand)" },
+  { id: "cm", code: "WZ", name: "Wyzban", sub: "read-only", color: "var(--brand)" },
 ];
 
 /** Clickable things on the map. bb = hit box [left, top, width, height]; x/y = label anchor. */
@@ -42,7 +42,7 @@ export const OBJECTS: { id: ObjId; zone: SiteId; tag: string; bb: [number, numbe
   { id: "office", zone: "office", tag: "MediBook office", bb: [1037, 136, 518, 371], x: 1288, y: 134 },
   { id: "stg", zone: "stg", tag: "Staging copy", bb: [1638, 421, 256, 192], x: 1766, y: 425 },
   { id: "lab", zone: "stg", tag: "Test lab", bb: [1670, 564, 256, 180], x: 1798, y: 570 },
-  { id: "cmhq", zone: "cm", tag: "ControlMesh", bb: [710, 321, 244, 317], x: 832, y: 312 },
+  { id: "cmhq", zone: "cm", tag: "Wyzban", bb: [710, 321, 244, 317], x: 832, y: 312 },
   { id: "vault", zone: "cm", tag: "Evidence vault", bb: [710, 621, 180, 136], x: 800, y: 625 },
   { id: "db", zone: "dc", tag: "Records vault", bb: [1026, 814, 72, 110], x: 1062, y: 808 },
   { id: "gate", zone: "dc", tag: "Front gate", bb: [1018, 704, 262, 171], x: 1180, y: 708 },
@@ -55,7 +55,7 @@ export const OBJECTS: { id: ObjId; zone: SiteId; tag: string; bb: [number, numbe
 export const ZONE_LABELS: { text: string; x: number; y: number; color?: string }[] = [
   { text: "MEDIBOOK OFFICE", x: 950, y: 374 },
   { text: "STAGING · TEST COPY", x: 1462, y: 630 },
-  { text: "CONTROLMESH · READ-ONLY", x: 454, y: 622, color: "var(--brand-2)" },
+  { text: "WYZBAN · READ-ONLY", x: 454, y: 622, color: "var(--brand-2)" },
   { text: "DATA CENTER · AWS", x: 1640, y: 1090, color: "var(--w-dc)" },
   { text: "PATIENTS' HOMES", x: 120, y: 900 },
   { text: "CITY HOSPITAL", x: 760, y: 1250 },
@@ -83,7 +83,7 @@ export type TourStep = {
 
 /** Steps 0-5 show in the tracker; step 6 is the closing shot at the evidence vault. */
 export const TOUR: TourStep[] = [
-  { label: "Connect", time: "09:41", site: "cm", cam: "cm", sel: "cmhq", beam: "", dur: 4800, note: "ControlMesh connects, read-only" },
+  { label: "Connect", time: "09:41", site: "cm", cam: "cm", sel: "cmhq", beam: "", dur: 4800, note: "Wyzban connects, read-only" },
   { label: "Analyze", time: "09:42", site: "office", cam: "office", sel: "office", beam: "office", dur: 5200, note: "The office pushes PR #482" },
   { label: "Test", time: "09:44", site: "stg", cam: "stg", sel: "lab", beam: "lab", dur: 6000, note: "Attacked on the staging copy" },
   { label: "Correlate", time: "09:45", site: "all", cam: "impact", sel: "nimal", beam: "dc", dur: 7500, note: "What it means for real patients" },
@@ -106,23 +106,23 @@ export function panelFor(id: ObjId, phase: Phase): Panel | null {
       kind: "MEDIBOOK OFFICE · DEVELOPERS", name: "booking-api team", sub: "Wrote PR #482 with an AI coding assistant",
       chip: ["PR #482 open", ""],
       rows: [["Change", "Add patient records endpoint", ""], ["Code patterns · Opengrep", "14", ""], ["Secrets · Gitleaks", "2", ""], ["Dependencies · OSV · Trivy", "9", ""], ["AWS settings · Prowler", "22", ""]],
-      note: "47 possible issues. ControlMesh tests the risky ones so nobody has to triage all 47.", link: ["See the test", "lab"],
+      note: "47 possible issues. Wyzban tests the risky ones so nobody has to triage all 47.", link: ["See the test", "lab"],
     },
     stg: {
       kind: "STAGING · A COPY OF THE APP", name: "booking-api (staging)", sub: "staging.medibook.lk", chip: ["Healthy", "ok"],
       rows: [["Version", fixed ? "v2.4.1-rc1" : "v2.4.0-rc1", ""], ["Test users", "test patient A · test patient B", ""], ["Real patient data", "None", "ok"]],
-      note: "ControlMesh only attacks this copy, never the real app.", link: ["Open the test lab", "lab"],
+      note: "Wyzban only attacks this copy, never the real app.", link: ["Open the test lab", "lab"],
     },
     lab: {
-      kind: "CONTROLMESH TEST LAB", name: "Authorization tests", sub: "3 requests on the staging copy",
+      kind: "WYZBAN TEST LAB", name: "Authorization tests", sub: "3 requests on the staging copy",
       chip: fixed ? ["All passing", "ok"] : ["1 failing", "alert"],
       rows: [["A asks for A's record", "200 · expected", "ok"], ["A asks for B's record", fixed ? "403 · refused" : "200 · handed over", fixed ? "ok" : "alert"], ["No login, asks for B's", "401 · refused", "ok"]],
       note: fixed ? "The same attack now fails. That is the proof the fix works." : "Login was checked. Ownership wasn't.",
       link: ["What this means for Nimal", "nimal"],
     },
     cmhq: {
-      kind: "CONTROLMESH", name: "Your workspace", sub: "Team CS-54 demo", chip: ["Read-only", "ok"],
-      rows: [["GitHub", "App installed · 2 repos", ""], ["AWS", "role/ControlMeshReadOnly", ""], ["Staging", "2 test users registered", ""], ["Engines", "Opengrep · Gitleaks · OSV · Trivy · Schemathesis · Prowler", ""]],
+      kind: "WYZBAN", name: "Your workspace", sub: "Team CS-53 demo", chip: ["Read-only", "ok"],
+      rows: [["GitHub", "App installed · 2 repos", ""], ["AWS", "role/WyzbanReadOnly", ""], ["Staging", "2 test users registered", ""], ["Engines", "Opengrep · Gitleaks · OSV · Trivy · Schemathesis · Prowler", ""]],
       note: "It can look. It can't change anything.", link: ["Open the evidence vault", "vault"],
     },
     vault: {
@@ -216,7 +216,7 @@ export const SEARCH_ALIASES: Record<string, Selection> = {
   nimal: "nimal", kamala: "kamala", hospital: "hospital", scan: "s3a", scans: "s3a", silo: "s3a", bucket: "s3a",
   s3: "s3a", keycard: "keycard", role: "keycard", iam: "keycard", gate: "gate", api: "gate", hall: "hall",
   server: "hall", ecs: "hall", vault: "vault", evidence: "vault", db: "db", database: "db", records: "db",
-  office: "office", developers: "office", test: "lab", lab: "lab", staging: "stg", release: "release", controlmesh: "cmhq",
+  office: "office", developers: "office", test: "lab", lab: "lab", staging: "stg", release: "release", wyzban: "cmhq", controlmesh: "cmhq",
 };
 
 /** Selections that light up the attack path when picked. */

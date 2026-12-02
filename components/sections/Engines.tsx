@@ -1,9 +1,9 @@
 const ENGINES = ["Opengrep", "Gitleaks", "OSV-Scanner", "Trivy", "Schemathesis", "Prowler checks", "GitHub App", "AWS SDK"];
 
-/** Scrolling strip of the open-source engines ControlMesh runs. */
+/** Scrolling strip of the open-source engines Wyzban runs. */
 export function Engines() {
   return (
-    <section aria-label="Engines ControlMesh runs" className="engines">
+    <section aria-label="Engines Wyzban runs" className="engines">
       <div className="engines-label mono">Built on open-source engines you can audit</div>
       <div className="engines-track">
         <div className="engines-row">

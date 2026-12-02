@@ -16,7 +16,7 @@ export function Nav() {
       <nav aria-label="Main" className="nav-inner">
         <Link href="/" className="brand">
           <LogoMark />
-          ControlMesh
+          Wyzban
         </Link>
         <div className="nav-links">
           {links.map((l) => (

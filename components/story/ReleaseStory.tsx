@@ -23,7 +23,7 @@ export function ReleaseStory() {
         </div>
         <div className="hero-right rise" style={{ animationDelay: "0.1s" }}>
           <p>
-            ControlMesh scans your code, proves which flaws are really exploitable, shows which real people and data
+            Wyzban scans your code, proves which flaws are really exploitable, shows which real people and data
             they put at risk, and signs a record for every release.
           </p>
           <div className="hero-ctas">

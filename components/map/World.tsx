@@ -213,7 +213,7 @@ export function World() {
       <rect x={labX - 7} y={labY - 16} width={14} height={14} rx={3} style={{ fill: "var(--brand)" }} />
       <rect x={labX + 10} y={labY - 22} width={18} height={12} rx={2} style={{ fill: "var(--w-glass)" }} />
 
-      {/* ControlMesh HQ */}
+      {/* Wyzban HQ */}
       <Box i0={6} i1={8.6} j0={20} j1={22.6} h={170} top="var(--w-roof)" left="var(--w-wall-l)" right="var(--w-wall-r)" />
       <Windows i0={6} i1={8.6} j0={20} j1={22.6} h={170} color="var(--brand-2)" rows={8} opacity={0.5} />
       <Box i0={5.4} i1={9.2} j0={19.4} j1={23.2} h={196} base={170} top="var(--brand)" left="var(--w-brand-dark)" right="var(--w-brand-mid)" />

@@ -27,7 +27,7 @@ function StepDetail({ i }: { i: number }) {
           <p>Install the GitHub App, add a read-only AWS role, and register a staging copy of the app with two test users. Nothing to install on servers, no write access anywhere.</p>
           <div className="stack">
             <div className="tile"><strong>GitHub App installed</strong><br /><span className="muted">reads code and pull requests</span></div>
-            <div className="tile"><strong>AWS account linked</strong><br /><span className="mono muted small">role/ControlMeshReadOnly · least privilege</span></div>
+            <div className="tile"><strong>AWS account linked</strong><br /><span className="mono muted small">role/WyzbanReadOnly · least privilege</span></div>
             <div className="tile"><strong>Staging copy registered</strong><br /><span className="muted">2 test users · tests never touch production</span></div>
           </div>
         </>
@@ -51,7 +51,7 @@ function StepDetail({ i }: { i: number }) {
       return (
         <>
           <h3>Test it like an attacker would</h3>
-          <p>On the staging copy, ControlMesh signs in as one test patient and asks for another patient&apos;s data.</p>
+          <p>On the staging copy, Wyzban signs in as one test patient and asks for another patient&apos;s data.</p>
           <div className="mono code-box log">
             <div><span className="muted">patient_A</span><span>GET /patients/A-1187/records</span><span className="ok">200 ✓</span></div>
             <div><span className="muted">patient_A</span><span>GET /patients/<span className="hot">B-2041</span>/records</span><b className="hot">200 ✗ expected 403</b></div>
@@ -118,7 +118,7 @@ export function HowItWorks() {
         <div className="intro">
           <div className="kicker">T+02:00 · The mesh runs</div>
           <h2 className="h2">Six steps from pull request to proof.</h2>
-          <p className="lead">Every release goes through the same loop. Scanners find candidates, ControlMesh tests them, and you get one decision with the evidence attached.</p>
+          <p className="lead">Every release goes through the same loop. Scanners find candidates, Wyzban tests them, and you get one decision with the evidence attached.</p>
         </div>
         <div className="how">
           <div className="how-steps">

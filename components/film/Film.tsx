@@ -11,7 +11,7 @@ const SCENES = [
   { name: "Correlate", dur: 4600 },
   { name: "Decide", dur: 4400 },
   { name: "Verify", dur: 5000 },
-  { name: "ControlMesh", dur: 3600 },
+  { name: "Wyzban", dur: 3600 },
 ];
 
 const STAGE_W = 1280;
@@ -59,7 +59,7 @@ export function Film() {
       >
         <div className="film-top">
           <LogoMark />
-          <strong>ControlMesh</strong>
+          <strong>Wyzban</strong>
           <span className="muted">· how it works</span>
           <span className="film-label mono">
             {String(scene + 1).padStart(2, "0")} / {SCENES[scene].name.toUpperCase()}
@@ -115,7 +115,7 @@ function Scene({ i }: { i: number }) {
                 <div className="f-rise muted" style={d(0.1)}>~/booking-api (feature/patient-records)</div>
                 <div className="f-rise" style={d(0.4)}><span className="hot">$ </span><span className="f-type" style={d(0.5)}>git push origin feature/patient-records</span></div>
                 <div className="f-rise text-2" style={d(1.8)}>→ Pull request #482 opened · &quot;Add patient records endpoint&quot;</div>
-                <div className="f-rise hot" style={d(2.5)}>→ ControlMesh check started<span className="f-caret">_</span></div>
+                <div className="f-rise hot" style={d(2.5)}>→ Wyzban check started<span className="f-caret">_</span></div>
               </div>
             </div>
           </div>
@@ -176,7 +176,7 @@ function Scene({ i }: { i: number }) {
               <div className="f-stamp mono" style={d(3.6)}>EXPLOIT PROVEN</div>
             </div>
           </div>
-          <Caption>ControlMesh signs in as test patient A and asks for patient B&apos;s records. The app hands them over.</Caption>
+          <Caption>Wyzban signs in as test patient A and asks for patient B&apos;s records. The app hands them over.</Caption>
         </>
       );
     case 3: {
@@ -252,7 +252,7 @@ function Scene({ i }: { i: number }) {
           <span className="f-pop"><LogoMark size={96} /></span>
           <div className="f-end-title f-rise" style={d(0.3)}>Proof, not alerts.</div>
           <div className="f-end-sub f-rise" style={d(0.6)}>Code + cloud security assurance for small teams.</div>
-          <div className="f-end-cta mono f-rise" style={d(1)}>Join the pilot · controlmesh</div>
+          <div className="f-end-cta mono f-rise" style={d(1)}>Join the pilot · wyzban</div>
         </div>
       );
   }

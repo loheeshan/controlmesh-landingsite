@@ -6,7 +6,7 @@ import { Film } from "@/components/film/Film";
 import "@/styles/film.css";
 
 export const metadata: Metadata = {
-  title: "How ControlMesh works · 30-second film",
+  title: "How Wyzban works · 30-second film",
   description: "One bug, from git push to a blocked release, a fix and a signed evidence record.",
 };
 

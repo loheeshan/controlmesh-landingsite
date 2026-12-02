@@ -1,16 +1,16 @@
-# ControlMesh landing page
+# Wyzban landing page
 
-Marketing site for **ControlMesh**, Team CS-54's code and cloud security assurance platform.
+Marketing site for **Wyzban**, Team CS-53's code and cloud security assurance platform.
 Built with Next.js (App Router), React and TypeScript. No backend, no database: it deploys to Vercel as static pages.
 
 ## What's on the page
 
 - **Live city map** (`components/map/`): an isometric "city" of one release. Patients' homes, City Hospital,
-  the MediBook office, a staging copy, the AWS data center and ControlMesh HQ. Drag, zoom, click anything,
+  the MediBook office, a staging copy, the AWS data center and Wyzban HQ. Drag, zoom, click anything,
   or let the guided tour play. At the "Decide" step the visitor picks **Apply fix** or **Accept risk**.
 - **Real-life strip** (`components/story/RealLifeStrip.tsx`): three cards that follow the map and explain each step
   in plain words (Nimal's phone, where Kamala's scans live, what it means).
-- **Sections** (`components/sections/`): problem with a scanner/ControlMesh switch, six-step how-it-works,
+- **Sections** (`components/sections/`): problem with a scanner/Wyzban switch, six-step how-it-works,
   roles, comparison table, security, evidence record, FAQ and pilot sign-up.
 - **Film** (`/film`): a 30-second animated explainer.
 

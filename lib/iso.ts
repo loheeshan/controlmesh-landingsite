@@ -1,4 +1,4 @@
-// Isometric projection for the ControlMesh city map.
+// Isometric projection for the Wyzban city map.
 // The world is a 40 x 40 tile grid drawn on a 2560 x 1500 px canvas.
 // i runs down-right, j runs down-left, h lifts a point straight up (in px).
 
