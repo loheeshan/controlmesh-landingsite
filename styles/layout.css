@@ -10,7 +10,7 @@
 }
 .brand {
   display: flex; align-items: center; gap: 10px;
-  color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 19px;
+  color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em;
 }
 .brand:hover { color: var(--text); }
 .brand-sm { font-size: 15px; font-weight: 700; }
@@ -28,7 +28,7 @@
 .hero-left { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .hero-right { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .hero-right p { font-size: clamp(17px, 1.5vw, 20px); color: var(--text-2); }
-.hero-title { font-size: clamp(46px, 6.4vw, 90px); line-height: 0.96; font-weight: 800; letter-spacing: -0.04em; }
+.hero-title { font-size: clamp(46px, 6.4vw, 90px); line-height: 0.98; font-weight: var(--display-weight); letter-spacing: -0.035em; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .footer { border-top: 1px solid var(--line-soft); }

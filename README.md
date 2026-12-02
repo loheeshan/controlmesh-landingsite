@@ -54,3 +54,18 @@ Every push to `main` redeploys automatically, and every pull request gets its ow
 - `components/sections/Pilot.tsx`: set `PILOT_EMAIL` to the team's real inbox (or connect a form service).
 - `components/Footer.tsx`: point the GitHub and Contact links at the real ones.
 - FAQ "What does it cost?": update once pilot terms are agreed.
+
+## Theme
+
+Colours, radius and type come from the team's token file (Midnight Dark / Midnight Light):
+dark values in `styles/base.css`, light values in `styles/themes.css`.
+Buttons and selected states are navy (`#0F1B2E`); electric cyan is for highlights, links and data.
+
+`lib/theme.ts` holds the two switches:
+
+```ts
+export const THEME_SETTINGS = {
+  defaultTheme: "midnight",   // or "midnight-light"
+  showCustomizer: true,       // false hides the floating Theme tab
+};
+```

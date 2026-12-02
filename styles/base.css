@@ -1,52 +1,91 @@
 :root {
+  /*
+    Wyzban design tokens: "Midnight (Dark)" from the team's token file.
+    "Midnight Light" overrides these in styles/themes.css.
+  */
   color-scheme: dark;
-  /* Ember (default). Other themes override these in styles/themes.css. */
-  --bg: #0f0e0d;
-  --bg-2: #121110;
-  --surface: #171513;
-  --surface-2: #1e1b18;
-  --surface-0: #151311;
-  --surface-hi: #1c1916;
-  --glass: rgba(23, 21, 19, 0.94);
-  --line: #2e2a26;
-  --line-2: #3a3530;
-  --line-3: #4a433c;
-  --line-soft: #221f1c;
-  --chip: #24211e;
-  --text: #f5efe6;
-  --text-2: #d9d2ca;
-  --text-3: #b8afa6;
-  --muted: #9a9087;
-  --faint: #6a6058;
 
-  /* brand = actions, links, ControlMesh itself */
-  --brand: #ff6b1a;
-  --brand-2: #ff8a47;
-  --brand-hi: #ffb283;
-  --brand-soft: #2a1b12;
-  --brand-bg: #1e1814;
-  --brand-rgb: 255, 107, 26;
-  --on-brand: #0f0e0d;
-  --brand-hover: var(--brand-2);
+  /* surfaces */
+  --bg: #080f1f;            /* navy.950 */
+  --bg-2: #0d1729;          /* navy.900 */
+  --surface: #142238;       /* navy.800 */
+  --surface-2: #0f1b2e;     /* navy.850 */
+  --surface-0: #0b1426;
+  --surface-hi: #172843;
+  --chip: #1a2b45;          /* navy.750 */
+  --glass: rgba(13, 23, 41, 0.94);
+  --scrim: rgba(0, 0, 0, 0.58);
 
-  /* risk = proven exploit, exposed data, blocked */
-  --accent: #ff6b1a;
-  --accent-2: #ff8a47;
-  --accent-hi: #ffb283;
-  --accent-soft: #2a1b12;
-  --accent-bg: #1e1814;
-  --accent-rgb: 255, 107, 26;
+  /* borders */
+  --line: #1e3352;          /* navy.700 */
+  --line-2: #2a4468;        /* navy.600 */
+  --line-3: #34537d;        /* navy.500 */
+  --line-soft: #142238;
+  --focus: #00d9ff;         /* cyan.400 */
 
-  /* safe = protected, fixed, read-only */
-  --safe: #8ec5ff;
-  --safe-text: #b9dcff;
-  --safe-soft: #13202b;
-  --safe-bg: #131b22;
-  --safe-rgb: 142, 197, 255;
+  /* text */
+  --text: #e6edf7;          /* slate.ice */
+  --text-2: #c3cedd;        /* slate.200 */
+  --text-3: #a9b6c8;
+  --muted: #94a3b8;         /* slate.300 */
+  --faint: #8797ad;         /* slate.400 */
 
+  /* buttons: navy, per the token file ("brand") */
+  --btn: #0f1b2e;           /* navy.850 */
+  --btn-hover: #1a2b45;     /* navy.750 */
+  --on-btn: #e6edf7;
+  --btn-line: rgba(51, 225, 255, 0.5);   /* cyan-50 */
+
+  /* selected tabs and toggles */
+  --selected: #0f1b2e;
+  --on-selected: #e6edf7;
+  --selected-line: #34537d;
+
+  /* highlight: electric cyan for kickers, links, active steps, Wyzban itself */
+  --brand: #00d9ff;         /* cyan.400 */
+  --brand-2: #33e1ff;       /* cyan.300, links */
+  --brand-hi: #33e1ff;
+  --brand-soft: rgba(0, 217, 255, 0.14);
+  --brand-bg: #0f1b2e;
+  --brand-rgb: 0, 217, 255;
+  --on-brand: #080f1f;
+
+  /* data: charts, map windows, traffic */
+  --data: #00d9ff;
+  --data-soft: #0f4e63;
+
+  /* critical = proven exploit, exposed data, blocked */
+  --accent: #ef4444;        /* red.500 */
+  --accent-2: #f87171;
+  --accent-hi: #fca5a5;     /* red.300 */
+  --accent-soft: rgba(239, 68, 68, 0.15);
+  --accent-bg: #1c1527;
+  --accent-rgb: 239, 68, 68;
+  --on-accent: #1a0505;     /* red.975 */
+
+  /* warning */
+  --warning: #f59e0b;
+  --warning-text: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+
+  /* passed = protected, fixed */
+  --safe: #22c55e;          /* green.500 */
+  --safe-text: #4ade80;     /* green.400 */
+  --safe-soft: rgba(34, 197, 94, 0.15);
+  --safe-bg: #0d2224;
+  --safe-rgb: 34, 197, 94;
+  --on-safe: #04210f;
+
+  /* shape and type */
+  --radius-sm: 10px;
+  --radius-inset: 14px;
+  --radius-card: 18px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.45);
   --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-display: var(--font-sans);
+  --font-display: "Space Grotesk", var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 500;
   --gutter: clamp(16px, 3vw, 32px);
 }
 
@@ -70,6 +109,7 @@ a { color: var(--brand-2); }
 a:hover { color: var(--brand-hi); }
 button { font: inherit; cursor: pointer; }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 p { margin: 0; }
 
 .mono { font-family: var(--font-mono); }
@@ -89,13 +129,13 @@ p { margin: 0; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 0 22px; border-radius: 999px;
-  font-size: 15px; font-weight: 700; text-decoration: none;
+  min-height: 48px; padding: 0 22px; border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; text-decoration: none;
   border: 1px solid var(--line-3); background: transparent; color: var(--text);
 }
 .btn:hover { border-color: var(--text); color: var(--text); }
-.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--on-brand); }
+.btn-primary { background: var(--btn); border-color: var(--btn-line); color: var(--on-btn); }
+.btn-primary:hover { background: var(--btn-hover); border-color: var(--brand); color: var(--on-btn); }
 .btn-sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

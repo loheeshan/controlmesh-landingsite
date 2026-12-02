@@ -41,7 +41,7 @@
 .strip-cards { display: flex; flex-wrap: wrap; gap: 14px; }
 .card {
   flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px;
-  padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+  padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface);
   transition: border-color 0.3s, background 0.3s;
 }
 .card-alert { border-color: var(--accent); background: var(--accent-bg); }
@@ -80,10 +80,10 @@
 .node-text small { font-size: 12px; color: var(--muted); transition: color 0.3s; }
 .node-go { flex: none; font-size: 11px; color: var(--muted); opacity: 0.5; transition: opacity 0.2s; }
 .node-alert { border-color: var(--accent); background: var(--accent-bg); }
-.node-alert .node-icon { background: var(--accent); color: var(--bg); }
+.node-alert .node-icon { background: var(--accent); color: var(--on-accent); }
 .node-alert small { color: var(--accent-hi); }
 .node-ok { border-color: var(--safe); background: var(--safe-bg); }
-.node-ok .node-icon { background: var(--safe); color: var(--bg); }
+.node-ok .node-icon { background: var(--safe); color: var(--on-safe); }
 .node-ok small { color: var(--safe-text); }
 
 .link { position: relative; align-self: flex-start; margin-left: 29px; width: 2px; height: 26px; }
@@ -110,7 +110,7 @@
 .access-who strong { font-size: 14px; }
 .access-who small { font-size: 12px; color: var(--muted); }
 .verdict { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
-.verdict strong { font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 24px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.verdict strong { font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 24px); font-weight: var(--display-weight); letter-spacing: -0.02em; line-height: 1.2; }
 .verdict p { font-size: 15px; color: var(--text-2); }
 .card-alert .verdict strong { color: var(--accent-hi); }
 .card-ok .verdict strong { color: var(--safe-text); }
